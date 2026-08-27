@@ -1,7 +1,20 @@
-# Marten: three verified defects, parked and not yet filed
+# Marten: three verified defects, two still parked
 
-Found 15 August 2026 during a reading pass. **Re-verified against `upstream/master` at 9.25.0 on
-17 August 2026: all three still present, none fixed.** The full original report with reproductions
+Found 15 August 2026 during a reading pass.
+
+**Re-verified against `upstream/master` at 9.30.0 on 27 August 2026. All three were still present.
+Finding 3 is now filed as [PR #5302](https://github.com/JasperFx/marten/pull/5302); findings 1 and
+2 remain unfiled.** Evidence for the re-check, so it does not have to be redone:
+
+- **Finding 1:** `loadWithSkipAheadAsync` still ends `return await loadNormalAsync(adjustedRequest, ...)`,
+  and `loadNormalAsync` still builds `new EventPage(request.Floor)` from the adjusted floor. The
+  sibling window-step loader still carries its `// Use original floor for page tracking` comment,
+  so the "a neighbour got it right" opener still holds.
+- **Finding 2:** `AssertsOnCallback` appears exactly once in `OperationPage.cs`, in the index-0
+  branch, and zero times inside the `for (var i = 1; ...)` loop. `UpdateProjectionProgress` is still
+  declared with both marker interfaces. Note the file moved to
+  `src/Marten/Events/Daemon/Progress/UpdateProjectionProgress.cs`.
+- **Finding 3:** was `BeforeCommitAsync` zero times in `AmbientTransactionLifetime.cs`. Fixed in #5302. The full original report with reproductions
 is `marten-findings.md` in the session 95fbaec5 scratchpad, which is ephemeral. This file is the
 durable version and carries everything needed to file without redoing the analysis.
 
@@ -16,8 +29,13 @@ If the portfolio object matters, open the PR.
 
 Recommended split:
 
-- **Finding 3 (F5 below) as a PR.** One file, unambiguous fix shape, no design judgement needed.
-- **Findings 1 and 2 as issues.** Both have a real design fork that belongs to the maintainer.
+- **Finding 3 (F5 below): DONE.** Filed as PR #5302 on 27 August 2026. The test pair is what makes
+  it a localised claim rather than a bug report: `participant_is_invoked_on_an_ordinary_session`
+  passes on master and `participant_is_invoked_when_enlisted_in_an_ambient_transaction` fails, so a
+  reader can tell "broken in this one lifetime" from "broken generally". Measured on `b6f6f81`:
+  1 passed 1 failed before, 2 passed after.
+- **Findings 1 and 2 as issues, still to do.** Both have a real design fork that belongs to the
+  maintainer, and neither should be opened as a PR that picks a side.
 
 ---
 
