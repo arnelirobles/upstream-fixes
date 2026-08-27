@@ -29,11 +29,15 @@ If the portfolio object matters, open the PR.
 
 Recommended split:
 
-- **Finding 3 (F5 below): DONE.** Filed as PR #5302 on 27 August 2026. The test pair is what makes
-  it a localised claim rather than a bug report: `participant_is_invoked_on_an_ordinary_session`
-  passes on master and `participant_is_invoked_when_enlisted_in_an_ambient_transaction` fails, so a
-  reader can tell "broken in this one lifetime" from "broken generally". Measured on `b6f6f81`:
-  1 passed 1 failed before, 2 passed after.
+- **Finding 3 (F5 below): SPENT.** Filed as PR #5302 on 27 August 2026, closed by jeremydmiller the
+  same day: "I do not want to support ambient transactions inside of projections, full stop." His
+  use-case question was left unanswered, deliberately. The test pair held up (1 passed 1 failed on
+  `b6f6f81` before, 2 passed after); what failed was the slating. "Needs no design judgement" was
+  scored by code symmetry, but the real fork was whether participants under `TransactionScope`
+  should be supported at all, and that fork belonged to the maintainer. It should have been an
+  issue. Before slating anything as a PR here, also ask whether the fix sits in a feature area the
+  maintainer wants to exist; ambient transactions were a grudging 2.4.0 addition, and this finding's
+  consequence was argued, never run, so no real user stood behind it.
 - **Findings 1 and 2 as issues, still to do.** Both have a real design fork that belongs to the
   maintainer, and neither should be opened as a PR that picks a side.
 
