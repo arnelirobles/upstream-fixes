@@ -37,7 +37,12 @@ Recommended split:
   should be supported at all, and that fork belonged to the maintainer. It should have been an
   issue. Before slating anything as a PR here, also ask whether the fix sits in a feature area the
   maintainer wants to exist; ambient transactions were a grudging 2.4.0 addition, and this finding's
-  consequence was argued, never run, so no real user stood behind it.
+  consequence was argued, never run, so no real user stood behind it. The receipt is
+  [marten#814](https://github.com/JasperFx/marten/issues/814) (2017): "I'm not planning to take this
+  on, but I will take pull requests", "I'm not actually a fan of your 2 up there" (Marten plus
+  another tool in one transaction, which is exactly what #5302 proposed), then "Done. Will be in
+  2.4.0" to end the argument. The silently ignored participants list is the edge of how far he was
+  willing to go; the asymmetry against the other three lifetimes was the point, not an oversight.
 - **Findings 1 and 2 as issues, still to do.** Both have a real design fork that belongs to the
   maintainer, and neither should be opened as a PR that picks a side.
 
