@@ -2,6 +2,13 @@
 
 Found 15 August 2026 during a reading pass.
 
+> **Status, 2 December 2026. Nothing is parked any more.** Findings 1 and 2 were filed as
+> [#5501](https://github.com/JasperFx/marten/issues/5501) and
+> [#5502](https://github.com/JasperFx/marten/issues/5502) on 24 September 2026 and fixed the same
+> day in [#5506](https://github.com/JasperFx/marten/pull/5506) and
+> [#5507](https://github.com/JasperFx/marten/pull/5507), shipped in 9.39.1. Finding 3 was closed as
+> #5302. The notes below are kept as the record.
+
 **Re-verified against `upstream/master` at 9.30.0 on 27 August 2026. All three were still present.
 Finding 3 is now filed as [PR #5302](https://github.com/JasperFx/marten/pull/5302); findings 1 and
 2 remain unfiled.** Evidence for the re-check, so it does not have to be redone:
